@@ -1,4 +1,4 @@
-# ★★ 새 채팅은 맨 아래 "22장. 새 채팅 시작 (2026-11-28)"부터 읽고, 이어서 23장(핫스팟별 새 설계 N1~N24) ★★
+# ★★ 새 채팅은 맨 아래 "24장. 새 채팅 시작 (2026-11-30)"부터 읽을 것 (22·23장은 그 전 기록) ★★
 
 # 인수인계: 핫스팟 → 매니폴드 추천 에이전트 (SimScale 데이터 + 머신러닝)
 
@@ -849,3 +849,52 @@ python ml/design_any.py --hs "3,9,3,2,400; 8.5,8,1.5,1.5,700; 7,3,4,2,200"     #
 
 - (추가, 2026-11-28) 사용자 요청: QR 로 에이전트가 바로 열리게 — main 브랜치(GitHub Pages)에 v23.html 을 **추가**(= html_v23/hotspot_agent_v23_ml.html 복사, index.html 은 그대로). 주소 https://cooltime2026.github.io/hotspot-agent/v23.html , QR out/qr_agent_v23_pages.png(보라 #47174B).
   v23 판을 고치면 main 의 v23.html 도 다시 복사해 올려야 함(자동 아님). 이 환경에서는 cooltime2026.github.io 접속이 막혀 열리는지 직접 확인 못 함.
+
+---
+
+## 24. ★★★ 새 채팅 시작 (2026-11-30) — 여기부터 읽을 것 ★★★
+
+### 24-0. 대화 방식 (0장과 같음)
+한국어, 쉬운 말, 짧게. 확인 안 된 건 '확인 안 됨'. 추측을 사실처럼 말하지 말 것. 고칠 때마다 GitHub 푸시. STEP 은 .step 그대로.
+사용자는 화면 캡처로 지적함 → 그 화면을 실제로 재현·확인하고 답할 것.
+
+### 24-1. 준비
+- 저장소 cooltime2026/hotspot-agent, 브랜치 **ml-data-1120**, 폴더 manifold_agent/. 푸시: `git fetch origin ml-data-1120 && git rebase origin/ml-data-1120 && git -c push.negotiate=true push origin ml-data-1120` (다른 채팅도 같은 브랜치에 올림).
+- `pip install numpy pandas scikit-learn matplotlib pillow scipy cadquery shapely tabulate qrcode`, node·playwright 있음. 점검 `python ml/intake.py check` → '이상 없음'(238 Run).
+
+### 24-2. 지금 있는 것
+| 무엇 | 어디 |
+|---|---|
+| **v23 머신러닝 판(지금 쓰는 앱)** | 아티팩트 https://claude.ai/artifact/QPrEacycz4229DWCYsCgmE ← html_v23/artifact_body.html |
+| 공개 주소(QR) | https://cooltime2026.github.io/hotspot-agent/v23.html = **main 브랜치의 v23.html** (index.html 은 건드리지 말 것). QR: out/qr_agent_v23_pages.png (보라 #47174B) |
+| v17 머신러닝 판(옛 것, 그대로 둠) | https://claude.ai/artifact/WMq3nfa1Bog7EYCdzLm3MY |
+| 머신러닝 설명 문서 | https://claude.ai/artifact/XFAGYxmE7m9TqqLhj563rH (Claude Docs) |
+| 계산 방법 정리 | html_v23/CALC_METHODS.md |
+- v23 판을 고치는 법: `python html_v17/patch_ml.py v23` → html_v23/hotspot_agent_v23_ml.html·artifact_body.html → 스크립트 `node --check` → Artifact publish(위 주소) → git push.
+  **공개 주소도 바꾸려면** main 브랜치에 v23.html 을 다시 복사해 올려야 함(자동 아님, 사용자 허락 받고 한 번 올림. 그 뒤 수정분은 아직 안 올림 → 사용자에게 물어볼 것).
+- 화면 코드: html_v23/ml_shell.js(결과 화면), patch_ml.py 의 `if VER != "v17"` 블록(5c~5i).
+
+### 24-3. v23 판이 하는 일 (23-9 ~ 23-11 요약)
+1. 후보 약 34개 = 원본 v23 규칙 모양 25 + 머신러닝 설계(진화 새 설계·규칙·띠·F) + 실측 모양 5 → 전부 간단 계산.
+2. **1위(자동 최적화 모양) = 핫스팟에 맞춰 만든 모양 중 계산상 가장 시원한 것**(원본 v23 선택 규칙). 2~5위 = 실측 모양만, 계산 온도 순.
+3. 1·2위만 3D 나비에–스토크스 + 열전달. 끝나면 카드가 3D 값(✓ 3D)으로 바뀌고 더 시원한 쪽이 1위(시험으로 확인: 두 후보 46분, 1위 66.5→65.3 ℃).
+4. 기존 구조 10개 재풀이는 자동 설계 뒤로 미룸. 첫 결과 40~50초(사용자 PC 나노유체 약 80초), 안내 문구 '최대 100초'.
+- 머신러닝의 역할 = 후보 만들기·실측 모양 고르기. 순위는 계산식이 정함(머신러닝 점수만으로 정했더니 앱 계산상 더 뜨거운 모양이 1위가 됐었음).
+
+### 24-4. 확인 안 된 것 / 알고 있는 약점
+- 머신러닝 새 설계 N1~N29 는 SimScale 로 한 번도 안 돌림. S10 결과도 아직(예측 98.8, 예전 방식 85.6).
+- 앱 간단 계산 vs SimScale: S5 가 계산 125.1 ℃ / 실측 88.8 ℃ 처럼 크게 어긋나는 예가 있음.
+- 사전 예측 vs 실측 6건 평균 약 8 ℃ 차이(runs_log.md). 물이 안 흐르는 칸을 낮게 봄.
+- 3D 안내 문구는 '약 20~30분'인데 시험은 46분 → 문구를 바꿀지 사용자에게 물었고 답 없음.
+
+### 24-5. ★ 하던 일: OpenFOAM 으로 에이전트 결과 확인
+- 사용자: 맥북에 OpenFOAM 설치돼 있음. 포스터 예시(유량 100 mL/min, 핫스팟 6개 300 W/cm², 나머지 50 W/cm², 물, 알루미늄 235 W/m·K, 입구 20 ℃; 에이전트 1위 = 대역 대향류형 81.4 ℃, 매니폴드 없음 92.1 ℃)를 OpenFOAM 으로 돌려 일치하는지 보고 싶어 함.
+- 계획: ① 그 조건의 에이전트 1위 모양을 STEP 으로(유체·고체, 바닥면 = 핫스팟마다 한 면 + 나머지: ml/build_new.py free_bottom 참고. **주의: design_any.py 는 머신러닝 점수 1위를 뽑으므로, 페이지의 계산 1위 모양(g.cav·gro·pin·pout)을 playwright 로 꺼내 STEP 으로 만들 것**)
+  ② snappyHexMesh 다영역 격자(채널 폭 0.25 mm 에 8~10칸) ③ chtMultiRegionSimpleFoam, 층류, 입구 속도 = 유량/(2 × π·0.4² mm²) (100 mL/min → 약 1.66 m/s), 출구 압력 0
+  ④ 바닥 최고 온도·압력강하 비교(온도 2~3 ℃ 안이면 잘 맞음, 압력은 더 벌어질 수 있음) ⑤ 격자 한 번 더 촘촘히.
+- 아직 모르는 것(사용자에게 물어 둠): OpenFOAM 버전(`simpleFoam -help | head -5`), 설치 방식(Docker/직접), 핫스팟 6개의 정확한 위치·크기
+  (그림에서 읽은 값: H5(2.2,8.5) H1(2.2,6.x) H6(2.3,3.7) H2(10.3,9.2) H4(10.0,6.5) H3(10.2,4.2), 크기 미확인), 포스터 81.4 ℃ 가 간단 계산인지 3D 값인지.
+- 실행 방법 둘: (1) 맥북의 Claude 데스크톱 앱 설정 → Claude Code → Remote Control 에서 폴더를 연결하면 Claude 가 맥북에서 직접 실행(이 채팅에서는 연결된 폴더 없음) (2) 케이스 폴더를 만들어 GitHub 에 올리고 사용자가 실행 후 숫자를 알려 줌.
+
+### 24-6. 새 SimScale 결과가 오면
+22-2장 그대로 `python ml/new_result.py …` (N·아무 배치 설계도 됨, 23-3·23-6). 그 뒤 v17·v23 두 페이지 publish + push.
