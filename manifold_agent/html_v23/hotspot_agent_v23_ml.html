@@ -3914,6 +3914,15 @@ setInterval(mlWaitTick,1000);
  shEl('shRail').addEventListener('click',e=>{const b=e.target.closest('[data-mlpick]');if(!b)return;SH.mlPick=+b.dataset.mlpick;const L=mlShList();ML_VIEW=L&&L[SH.mlPick]!==AUTO.best?L[SH.mlPick]:null;if(res.length)render();shRes()});
  const h0=shDetHead;shDetHead=function(){h0.apply(this,arguments);try{const r=res[sel];if(r&&r.d===AUTOD&&AUTO.best&&AUTO.best.nice)shEl('shDetT').textContent=`${AUTO.best.nice[0]} · ${r.Tmax.toFixed(1)} °C`}catch(e){}}}
 
+/* 글자색 (2026-12-01 사용자 요청: "흐린 글씨를 다 검은색으로"). 원인: 휴대폰이 다크 모드면 흰 배경의 이 화면에 다크 모드용 밝은 글자색(--ink 등)이 그대로 쓰였음 → 이 화면 안에서는 밝은 화면용 색으로 고정하고, 회색 글씨도 검은색으로 */
+{const st=document.createElement('style');st.textContent=`.sh{color-scheme:light;--paper:#EDF1F8;--panel:#F8FAFE;--ink:#111;--muted:#111;--line:#C9D3E6;--accent:#0B4BD6;--accent-soft:#DCE7FA;--on-accent:#fff;color:#111}
+.sh .sh-note,.sh .sh-lab span,.sh .sh-pos,.sh .sh-u,.sh .sh-foot,.sh .sh-empty,.sh .sh-rng,.sh .sh-tb small,.sh .sh-kv span,.sh .sh-card2>span,.sh .sh-cl em,.sh .sh-pos2 label,.sh .sh-big,.sh .sh-steps p,.sh .sh-tip,.sh .v3abar p,.sh .sh-mh small,.sh .sh-wait,.sh .sh-cmp span,.sh .sh-dir small,.sh .sh-dir em,.sh .sh-pv span,.sh .sh-pv small,.sh .sh-nfv span,.sh .sh-qt th,.sh .sh-cht span,.sh .v3leg,.sh .legend,.sh .readout,.sh .flow-note{color:#111}
+.sh .sh-ls{fill:#111}.sh .tick,.sh .axis,.sh .ly{fill:#111}
+.sh .seg button,.sh .sh-seg button,.sh .v3mbtn,.sh .sh-tabs button,.sh .sh-chips button{color:#111}
+.sh .seg button:disabled,.sh .sh-seg button:disabled,.sh #flowSeg button:disabled{opacity:1;color:#111}
+.sh .seg button[aria-pressed=true],.sh .sh-seg button[aria-pressed=true],.sh .v3mbtn[aria-pressed=true],.sh .sh-chips button[aria-pressed=true]{color:#fff}
+.sh .sh-tabs button[aria-selected=true]{color:#0B4BD6}`;document.head.appendChild(st)}
+
 function shSel(){const i=DESIGNS.indexOf(SH.pick);if(i>=0&&i!==sel){sel=i;SH.inSel=true;render();SH.inSel=false}}
 
 function shMoreFill(){
