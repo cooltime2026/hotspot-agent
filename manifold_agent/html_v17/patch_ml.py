@@ -442,6 +442,8 @@ if VER != "v17":
     src = rep(src, '<p class="sh-note" id="shLimNote" style="margin:10px 0 0"></p>', '<p class="sh-note" id="shLimNote" hidden></p>')
     # 5h) 사용자 요청: 입력 화면 아래의 '예상 칩 최고 온도 … 계산 중' 칸을 없앰(값을 쓰는 코드는 그대로 두고 숨기기만, '다음' 버튼은 가로로 꽉 차게)
     src = rep(src, '<div class="sh-bar"><div class="sh-pv"><span>예상 칩 최고 온도</span>', '<div class="sh-bar" style="grid-template-columns:1fr"><div class="sh-pv" hidden><span>예상 칩 최고 온도</span>')
+    # 5j) 다른 채팅이 아티팩트에 직접 넣은 한 줄(3D 보기 버튼 글자색)을 여기로 옮겨 보존 (2026-12-01)
+    src = rep(src, ".v3abar .seg button{font-size:13px;padding:7px 12px;min-height:38px}\n.v3abar p{", ".v3abar .seg button{font-size:13px;padding:7px 12px;min-height:38px}\n.v3abar .seg button:not([aria-pressed=true]){color:#111}\n.v3abar p{")
     # 5d) 결과 화면(모바일 흐름)을 머신러닝 순위로 — html_v23/ml_shell.js (1위 새 설계 · 2~5위 실측 모양 · 간단 계산 값 · 1·2위는 3D 값으로)
     _a = "shEl('shRail').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;SH.pick=DESIGNS.find(d=>d.k===b.dataset.pick);shRes()});"
     src = rep(src, _a, _a + "\n" + (VDIR / "ml_shell.js").read_text(encoding="utf-8"))
